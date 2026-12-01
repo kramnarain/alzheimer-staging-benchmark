@@ -30,13 +30,13 @@ experiments, 17 makes the figures and tables.
 | `04_clean_and_extract.py` | Preprocess both cohorts (N4 bias correction, MNI registration, skull-strip, three hippocampal-band coronal slices). |
 | `05_clean_light_oasis3.py` | Light OASIS-3 preprocessing (no registration or skull-strip) for the standardisation ablation. |
 | `06_clean_adni_kaggle.py` | ADNI label and clean on a GPU runtime (same steps as `04`). |
+| `06b_clean_adni_light_kaggle.py` | Light ADNI preprocessing (no registration or skull-strip) for the standardisation ablation. |
 | `07_clean_oasis3_kaggle.py` | OASIS-3 label and clean on a GPU runtime (same steps as `04`). |
 | `08_models.py` | The four model builders. |
 | `09_train_cv.py` | Subject-level 5-fold cross-validation, within-cohort and cross-cohort, for all four models. |
 | `10_train_cv_365.py` | One-year-window sensitivity run (OASIS-3 relabelled with a 365-day pairing window). |
 | `11_experiments.py` | Within-cohort experiment runner (multi-seed and slice-count), reused by the ablations. |
-| `12_ablation_slicecount.py` | Slice-count ablation (one vs three slices). |
-| `13_ablation_spatialstd.py` | Spatial-standardisation ablation (registered vs light pipeline). |
+| `12_ablation_consistent.py` | Consolidated slice-count and spatial-standardisation ablation for both cohorts, from one run with a single shared three-slice registered baseline reused in both tables (replaces the earlier `12_ablation_slicecount.py` and `13_ablation_spatialstd.py`). |
 | `14_pretraining_control.py` | ConvNeXt trained from scratch, to isolate the ImageNet pretraining effect. |
 | `15_ml_baseline.py` | Conventional machine-learning baseline (structural features + gradient-boosted trees). |
 | `16_additional_ablations.py` | Training-set size, learning rate, batch size and augmentation ablations. |
@@ -54,3 +54,8 @@ github.com/NX-AI/vision-lstm.
 
 The training and experiment scripts are resumable: each writes per-fold results and
 skips anything already present, so a run that stops can be restarted and continues.
+
+Training seeds Python, NumPy and Torch and sets cuDNN to deterministic mode, so a run
+reproduces. The ablation in `12_ablation_consistent.py` additionally computes the shared
+three-slice registered baseline once and reuses it for both the slice-count and the
+standardisation tables, so the two tables report the same baseline by construction.

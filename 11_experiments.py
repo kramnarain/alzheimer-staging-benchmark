@@ -154,6 +154,8 @@ def build(name):
 
 def run_one(name, idx, seed):
     random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
+    torch.cuda.manual_seed_all(seed)
+    torch.backends.cudnn.deterministic = True; torch.backends.cudnn.benchmark = False
     cfg=MODEL_CFG.get(name,{}); bs=cfg.get("batch",BATCH); lr=cfg.get("lr",LR); wu=cfg.get("warmup",0)
     tr,va,te=(idx[idx.split==s] for s in ("train","val","test"))
     model=build(name).to(DEVICE)
