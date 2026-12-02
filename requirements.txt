@@ -1,11 +1,16 @@
 # Python dependencies for the benchmark. Install torch/torchvision for your own CUDA
 # build per https://pytorch.org (Kaggle and Colab already ship one, so do not reinstall
-# there). Vision-xLSTM is not on PyPI: install it from github.com/NX-AI/vision-lstm.
-# Vision-RWKV and MambAD are pure PyTorch (08_models.py) and need no extra package.
+# there). Vision-RWKV and MambAD are pure PyTorch (08_models.py) and need no extra package.
+#
+# Vision-xLSTM (VisionLSTM2) is NOT a pip package: the github.com/NX-AI/vision-lstm repo
+# has no setup.py/pyproject.toml, so `pip install git+...` and `pip install vision_lstm`
+# both fail. Clone the repo and copy its vision_lstm/ folder next to the scripts instead:
+#     pip install kappamodules einops
+#     git clone https://github.com/NX-AI/vision-lstm.git
+#     cp -r vision-lstm/vision_lstm ./        # placed on sys.path, so `import vision_lstm` resolves
 torch
 torchvision
 timm                 # ConvNeXt-Tiny pretrained backbone
-vision_lstm          # Vision-xLSTM (VisionLSTM2); from github.com/NX-AI/vision-lstm
 kappamodules         # required by vision_lstm
 einops               # required by vision_lstm
 numpy

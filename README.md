@@ -47,8 +47,20 @@ experiments, 17 makes the figures and tables.
 ## Requirements
 
 See `requirements.txt`. Training uses a single GPU (the models are sized to fit a 16 GB
-T4). MambAD and Vision-RWKV are plain PyTorch; Vision-xLSTM is installed from
-github.com/NX-AI/vision-lstm.
+T4). MambAD and Vision-RWKV are plain PyTorch and need no extra package. Vision-xLSTM
+(VisionLSTM2) is not a pip package: the github.com/NX-AI/vision-lstm repository has no
+`setup.py` or `pyproject.toml`, so `pip install git+...` fails. Clone it and copy the
+`vision_lstm/` folder next to the scripts so `import vision_lstm` resolves:
+
+```
+pip install kappamodules einops
+git clone https://github.com/NX-AI/vision-lstm.git
+cp -r vision-lstm/vision_lstm ./
+```
+
+On Kaggle, run this in the first notebook cell with `/kaggle/working` as the target so
+the module sits alongside the copied scripts (see the notebook recipe in the paper's
+supplementary material).
 
 ## Notes
 
